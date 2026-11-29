@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Zbieranie opinii w Google przez SMS dla firm | Collytics</title>
+  <meta name="description" content="Zbieramy opinie klientów w Google za Ciebie. Wysyłamy SMS z prośbą o ocenę kilka dni po wizycie, a Ty dostajesz alert przy niskich ocenach. Bez instalacji i konfiguracji.">
+  <meta name="keywords" content="zbieranie opinii google, opinie google sms, opinie klientów google, więcej opinii google, wizytówka google opinie, ankieta sms po wizycie">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.collytics.pl/opinie-google-sms">
+  <meta name="author" content="Collytics">
+
+  <!-- Open Graph / social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Collytics">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Więcej prawdziwych opinii w Google. Bez pracy po Twojej stronie.">
+  <meta property="og:description" content="Zbieranie opinii klientów w Google przez SMS. Wysyłamy ankiety w Twoim imieniu, Ty dostajesz alert przy niskich ocenach.">
+  <meta property="og:url" content="https://www.collytics.pl/opinie-google-sms">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/images/favicon-original.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/opinie-google-sms/css/style.css">
+
+  <!-- Structured data: Service + FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.collytics.pl/#organization",
+        "name": "Collytics",
+        "url": "https://www.collytics.pl/",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "availableLanguage": ["Polish", "English"]
+        }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://www.collytics.pl/opinie-google-sms#service",
+        "name": "Zbieranie opinii klientów w Google przez SMS",
+        "serviceType": "Zarządzanie opiniami w Google",
+        "description": "Usługa wysyłania ankiet SMS do klientów po wizycie z zaproszeniem do wystawienia opinii w Profilu Firmy w Google oraz powiadomieniami o niskich ocenach.",
+        "provider": { "@id": "https://www.collytics.pl/#organization" },
+        "areaServed": { "@type": "Country", "name": "Polska" },
+        "audience": { "@type": "BusinessAudience", "audienceType": "Małe i średnie firmy usługowe z klientami lokalnymi" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Czy muszę coś instalować albo się logować?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Nie. Wysyłasz listę klientów, a wszystko inne robimy po naszej stronie. Nie instalujesz programu i niczego nie konfigurujesz." }
+          },
+          {
+            "@type": "Question",
+            "name": "Jakie dane są potrzebne?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Wystarczy numer telefonu i data wizyty. Imię jest opcjonalne. Nie potrzebujemy adresów ani informacji o usłudze, z której klient korzystał." }
+          },
+          {
+            "@type": "Question",
+            "name": "Co, jeśli klient nie chce dostawać wiadomości?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Osoba, która zrezygnuje, trafia natychmiast na listę wykluczeń. Nie dostanie już żadnej wiadomości, nawet jeśli jej numer ponownie pojawi się na liście." }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy klient dostanie więcej niż jedną ankietę?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Nie częściej niż raz na 30 dni, nawet jeśli w tym czasie odwiedzi firmę kilka razy." }
+          },
+          {
+            "@type": "Question",
+            "name": "Czy mogę zrezygnować?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Tak, z miesięcznym okresem wypowiedzenia. Po zakończeniu współpracy usuwamy dane klientów zgodnie z umową powierzenia." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <script src="/js/navbar-component.js" defer></script>
+
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Zbieranie opinii klientów przez SMS</p>
+          <h1 id="hero-title">Więcej prawdziwych opinii w Google. Bez pracy po Twojej stronie.</h1>
+          <p class="lead">
+            Przesyłasz nam numery telefonów klientów po wizycie. My wysyłamy krótką ankietę SMS w Twoim imieniu,
+            zapraszamy do opinii w Google i informujemy Cię od razu, gdy ktoś był niezadowolony.
+            <strong>Nie instalujesz żadnego programu i niczego nie konfigurujesz.</strong>
+          </p>
+          <div class="hero-actions">
+            <a href="#kontakt" class="btn btn-primary">Umów rozmowę (15 min)</a>
+            <a href="#jak-dziala" class="btn btn-ghost">Zobacz, jak to działa</a>
+          </div>
+          <ul class="hero-points">
+            <li>Wiadomości z nazwą Twojej firmy</li>
+            <li>Wysyłka tylko 9:00–20:00</li>
+            <li>Serwer w Unii Europejskiej</li>
+          </ul>
+        </div>
+
+        <!-- Visual: SMS + rating mock (pure CSS) -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone">
+            <div class="sms">
+              <div class="sms-head">TwojaFirma</div>
+              <div class="bubble">Dziękujemy za wizytę! Jak oceniasz naszą obsługę? https://ocena.twojafirma.pl/s/…</div>
+            </div>
+            <div class="rating-card">
+              <p class="rating-title">Jak oceniasz naszą obsługę?</p>
+              <div class="stars">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+              </div>
+              <div class="rating-note">Dziękujemy za ocenę!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="section problem" aria-labelledby="problem-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Dlaczego to ważne</p>
+          <h2 id="problem-title">Zadowoleni klienci rzadko piszą opinie. Niezadowoleni robią to chętnie.</h2>
+          <p>Opinie w Google to dziś jedno z pierwszych miejsc, w których nowy klient sprawdza firmę. Bez systemu wizytówka nie pokazuje tego, jak naprawdę pracujesz.</p>
+        </header>
+
+        <div class="cards-3">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>Wizytówka pokazuje tylko skrajności</h3>
+            <p>Klienci, którzy byli zadowoleni, zwykle nie myślą o tym, żeby coś napisać. Głos zabierają ci, którzy są rozczarowani.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>Prośba w odpowiednim momencie działa</h3>
+            <p>Krótki SMS z jednym linkiem, wysłany kilka dni po wizycie, daje klientom łatwą drogę do opinii, zanim zapomną.</p>
+          </article>
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>Problemy wychodzą na jaw wcześniej</h3>
+            <p>Gdy ktoś oceni wizytę nisko, dostajesz informację od razu. Możesz zadzwonić i wyjaśnić sprawę, zanim trafi do internetu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="jak-dziala" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Jak to działa</p>
+          <h2 id="how-title">Cztery kroki, a resztę robimy my</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Przesyłasz listę klientów</h3>
+            <p>Jednorazowo lub regularnie wysyłasz plik z kalendarza, kasy lub programu do rezerwacji (Excel lub CSV). Wystarczy numer telefonu i data wizyty.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Wysyłamy SMS w Twoim imieniu</h3>
+            <p>Kilka dni po wizycie klient dostaje krótką wiadomość podpisaną nazwą Twojej firmy, z prośbą o ocenę od 1 do 5. Wysyłamy tylko w godzinach 9:00–20:00.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Klient ocenia w kilka sekund</h3>
+            <p>Link otwiera prostą stronę z pięcioma przyciskami i opcjonalnym polem na komentarz. Klient nie musi niczego instalować ani się logować.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <h3>Zapraszamy do opinii w Google</h3>
+            <p>Klient, który chce, przechodzi jednym kliknięciem do okna opinii w Twoim Profilu Firmy w Google. Przy niskich ocenach dostajesz powiadomienie.</p>
+          </li>
+        </ol>
+
+        <div class="monthly">
+          <div>
+            <h3>Co miesiąc dostajesz podsumowanie</h3>
+            <p>Liczbę wysłanych ankiet, odsetek odpowiedzi, średnią ocenę, liczbę przejść do Google i najczęstsze uwagi klientów. Wszystko w jednym miejscu.</p>
+          </div>
+          <ul class="metrics-list" aria-label="Elementy miesięcznego podsumowania">
+            <li>Wysłane ankiety</li>
+            <li>Odsetek odpowiedzi</li>
+            <li>Średnia ocena</li>
+            <li>Przejścia do Google</li>
+            <li>Najczęstsze uwagi</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MESSAGE PREVIEW ============ -->
+    <section class="section message" aria-labelledby="message-title">
+      <div class="container message-grid">
+        <div>
+          <p class="eyebrow">Przykładowa wiadomość</p>
+          <h2 id="message-title">Krótka, uprzejma i podpisana nazwą Twojej firmy</h2>
+          <p>Wiadomość mieści się w jednym SMS-ie. Treść dopasujemy do Twojej firmy, a link może prowadzić przez Twoją własną domenę, np. opinie.twojafirma.pl.</p>
+        </div>
+        <figure class="sms-preview">
+          <figcaption class="sr-only">Przykład SMS wysłanego do klienta</figcaption>
+          <div class="sms-from">Nadawca: TwojaFirma</div>
+          <blockquote class="sms-text">
+            TwojaFirma: Dziękujemy za wizytę! Jak oceniasz naszą obsługę? https://ocena.twojafirma.pl/s/…
+          </blockquote>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ WHO DOES WHAT ============ -->
+    <section class="section split" id="podzial-rol" aria-labelledby="split-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Podział obowiązków</p>
+          <h2 id="split-title">Kto co robi</h2>
+        </header>
+
+        <div class="table-wrap">
+          <table class="split-table">
+            <caption class="sr-only">Podział obowiązków między firmą a Collytics</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ty</th>
+                <th scope="col">My (Collytics)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Przesyłasz raz w tygodniu listę klientów po wizycie</td>
+                <td>Importujemy listę i sprawdzamy poprawność numerów</td>
+              </tr>
+              <tr>
+                <td>Zbierasz od klientów zgodę na kontakt w sprawie oceny wizyty (podpowiemy, jak to zrobić)</td>
+                <td>Wysyłamy ankiety SMS w Twoim imieniu, w odpowiednim momencie</td>
+              </tr>
+              <tr>
+                <td>Reagujesz na powiadomienia o niskich ocenach</td>
+                <td>Prowadzimy klientów do opinii w Google</td>
+              </tr>
+              <tr>
+                <td>Akceptujesz treść wiadomości przed startem</td>
+                <td>Pilnujemy zgód, wypisów i godzin wysyłki</td>
+              </tr>
+              <tr>
+                <td class="empty"></td>
+                <td>Przygotowujemy comiesięczne podsumowanie</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENEFITS ============ -->
+    <section class="section benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Co zyskujesz</p>
+          <h2 id="benefits-title">Więcej opinii, mniej pracy i szansa reagować na czas</h2>
+        </header>
+
+        <ul class="benefit-list">
+          <li>
+            <h3>Więcej opinii w Google</h3>
+            <p>Zapraszasz każdego klienta w dogodnym momencie, a nie tylko tych, którzy sami o tym pomyślą.</p>
+          </li>
+          <li>
+            <h3>Szansa na naprawę sytuacji</h3>
+            <p>Dowiadujesz się o problemie, zanim niezadowolony klient opisze go publicznie.</p>
+          </li>
+          <li>
+            <h3>Wiedza o tym, jak Cię oceniają</h3>
+            <p>Średnia ocena, trend z miesiąca na miesiąc i konkretne uwagi w jednym raporcie.</p>
+          </li>
+          <li>
+            <h3>Zero pracy technicznej</h3>
+            <p>Wysyłasz plik, resztę robimy my. Nie potrzebujesz programisty ani nowego narzędzia.</p>
+          </li>
+          <li>
+            <h3>Wiadomości z nazwą Twojej firmy</h3>
+            <p>Klient widzi znajomą nazwę, a nie anonimowy numer.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ COMPLIANCE ============ -->
+    <section class="section compliance" id="zgodnosc" aria-labelledby="compliance-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Uczciwie i zgodnie z przepisami</p>
+          <h2 id="compliance-title">Usługa ma wzmacniać Twoją wizytówkę na lata, a nie narażać ją na kłopoty</h2>
+        </header>
+
+        <div class="cards-3">
+          <article class="card">
+            <h3>Zasady Google</h3>
+            <p>Zapraszamy do opinii każdego klienta. Nie kupujemy opinii, nie nagradzamy za nie i nie piszemy ich za klientów. Nie obiecujemy też konkretnej oceny ani usuwania negatywnych opinii.</p>
+          </article>
+          <article class="card">
+            <h3>Zgody i RODO</h3>
+            <p>Wysyłamy wiadomości tylko do osób, które zgodziły się na kontakt w tej sprawie. Każdą zgodę zapisujemy z datą i źródłem. Wypis działa od razu.</p>
+          </article>
+          <article class="card">
+            <h3>Dane w Unii Europejskiej</h3>
+            <p>Serwer w UE, szyfrowane połączenia i kopie zapasowe. Przed startem podpisujemy umowę powierzenia danych: Ty pozostajesz administratorem, a my przetwarzamy dane wyłącznie na Twoje zlecenie.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <header class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Najczęstsze pytania</h2>
+        </header>
+
+        <div class="accordion">
+          <details>
+            <summary>Czy muszę coś instalować albo się logować?</summary>
+            <p>Nie. Wysyłasz nam listę klientów, a wszystko inne robimy po naszej stronie.</p>
+          </details>
+          <details>
+            <summary>Jakie dane są potrzebne?</summary>
+            <p>Wystarczy numer telefonu i data wizyty. Imię jest opcjonalne. Nie potrzebujemy adresów ani informacji o tym, z jakiej usługi klient korzystał.</p>
+          </details>
+          <details>
+            <summary>Co, jeśli klient nie chce dostawać wiadomości?</summary>
+            <p>Każdą osobę, która zrezygnuje, natychmiast wpisujemy na listę wykluczeń. Nie dostanie już żadnej wiadomości, nawet jeśli jej numer znów pojawi się na liście.</p>
+          </details>
+          <details>
+            <summary>Czy klient dostanie więcej niż jedną ankietę?</summary>
+            <p>Nie częściej niż raz na 30 dni, nawet jeśli w tym czasie odwiedzi Cię kilka razy.</p>
+          </details>
+          <details>
+            <summary>Czy mogę zrezygnować?</summary>
+            <p>Tak, z miesięcznym okresem wypowiedzenia. Po zakończeniu współpracy usuwamy dane Twoich klientów zgodnie z umową powierzenia.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / FINAL CTA ============ -->
+    <section class="section contact" id="kontakt" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Zacznijmy</p>
+          <h2 id="contact-title">Porozmawiajmy</h2>
+          <p>Krótka rozmowa (15 minut). Ustalamy, skąd będziesz eksportować listę klientów i jak zbierasz zgody. Potem umowa, wdrożenie i pierwsze ankiety w ciągu kilku dni roboczych.</p>
+        </div>
+
+        <div class="contact-card">
+          <a href="mailto:piotr@collytics.io?subject=Zbieranie%20opinii%20w%20Google" class="btn btn-primary btn-block">Napisz do nas</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/footer-component.js" defer></script>
+  <script src="/opinie-google-sms/js/main.js" defer></script>
+</body>
+</html>
