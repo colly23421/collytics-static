@@ -308,6 +308,35 @@
       </div>
     </section>
 
+    <!-- ============ SATYSFAKCJA ============ -->
+    <section class="section satisfaction" aria-labelledby="sat-title">
+      <div class="container satisfaction-grid">
+        <div>
+          <p class="eyebrow">Więcej niż opinie</p>
+          <h2 id="sat-title">Ta sama ankieta to także badanie satysfakcji z usług</h2>
+          <p class="muted">Pytanie o ocenę po każdej wizycie daje Ci regularny wskaźnik zadowolenia klientów, a nie tylko pojedyncze recenzje. Widzisz, czy obsługa poprawia się z miesiąca na miesiąc, i wiesz, które wizyty warto sprawdzić.</p>
+        </div>
+        <ul class="sat-list">
+          <li>
+            <h3>Średnia ocena</h3>
+            <p>Jedna liczba, którą możesz śledzić w czasie.</p>
+          </li>
+          <li>
+            <h3>Trend miesięczny</h3>
+            <p>Czy zadowolenie rośnie, spada czy stoi w miejscu.</p>
+          </li>
+          <li>
+            <h3>Uwagi klientów</h3>
+            <p>Komentarze pokazują, co konkretnie warto poprawić.</p>
+          </li>
+          <li>
+            <h3>Odsetek odpowiedzi</h3>
+            <p>Ile klientów faktycznie ocenia wizytę.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ============ COMPLIANCE ============ -->
     <section class="section compliance" id="zgodnosc" aria-labelledby="compliance-title">
       <div class="container">
@@ -376,7 +405,18 @@
         </div>
 
         <div class="contact-card">
-          <a href="mailto:piotr@collytics.io?subject=Zbieranie%20opinii%20w%20Google" class="btn btn-primary btn-block">Napisz do nas</a>
+          <h3 class="form-title">Napisz do nas</h3>
+          <form class="lead-form" id="leadForm" novalidate>
+            <input type="text" name="name" placeholder="Imię" autocomplete="name" required>
+            <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+            <textarea name="message" placeholder="Opisz, czym chcesz się zająć" rows="4" required></textarea>
+            <label class="consent">
+              <input type="checkbox" name="consent" required>
+              <span>Wyrażam zgodę na przetwarzanie moich danych osobowych przez Collytics OÜ w celu odpowiedzi na zapytanie.</span>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Wyślij wiadomość</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>

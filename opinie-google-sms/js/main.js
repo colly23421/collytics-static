@@ -46,4 +46,67 @@
       }
     });
   });
+
+  // Formularz kontaktowy – ten sam dostawca i klucz co na /kontakt
+  var leadForm = document.getElementById('leadForm');
+  if (leadForm) {
+    var status = leadForm.querySelector('.form-status');
+    var submitBtn = leadForm.querySelector('button[type="submit"]');
+
+    var setStatus = function (text, cls) {
+      status.textContent = text;
+      status.className = 'form-status ' + (cls || '');
+    };
+
+    leadForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = leadForm.querySelector('input[name="name"]').value.trim();
+      var email = leadForm.querySelector('input[name="email"]').value.trim();
+      var message = leadForm.querySelector('textarea[name="message"]').value.trim();
+      var consent = leadForm.querySelector('input[name="consent"]').checked;
+
+      if (!name || !email || !message) {
+        setStatus('Wypełnij wszystkie pola formularza.', 'is-error');
+        return;
+      }
+      if (!consent) {
+        setStatus('Musisz wyrazić zgodę na przetwarzanie danych.', 'is-error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wysyłanie...';
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: '7eb642f4-bed3-4900-9563-7901d60120c8',
+          to: 'piotr@collytics.io',
+          subject: 'Zapytanie z landingu: opinie w Google (' + name + ')',
+          name: name,
+          email: email,
+          message: message,
+          consent: 'tak'
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res.success) {
+            leadForm.reset();
+            setStatus('Dziękujemy! Odpowiemy najszybciej jak to możliwe.', 'is-success');
+          } else {
+            setStatus(res.message || 'Wystąpił błąd. Spróbuj ponownie.', 'is-error');
+          }
+        })
+        .catch(function () {
+          setStatus('Nie udało się wysłać wiadomości. Spróbuj ponownie później.', 'is-error');
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Wyślij wiadomość';
+        });
+    });
+  }
 })();
