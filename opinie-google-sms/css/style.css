@@ -104,36 +104,6 @@ a:hover { color: var(--c-pink); }
 .btn-small { padding: .5rem 1.1rem; font-size: .95rem; }
 .btn-block { width: 100%; }
 
-/* ---------- Logo (wordmark + pasy jak w ofercie) ---------- */
-.logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--c-ink); }
-.logo-mark { display: inline-flex; gap: 3px; transform: skewX(-18deg); }
-.logo-mark span { display: block; width: 6px; height: 22px; border-radius: 2px; }
-.logo-mark span:nth-child(1) { background: var(--c-yellow); }
-.logo-mark span:nth-child(2) { background: var(--c-orange); }
-.logo-mark span:nth-child(3) { background: var(--c-pink); }
-.logo-mark span:nth-child(4) { background: var(--c-purple); }
-.logo-text { font-weight: 800; letter-spacing: .08em; font-size: 1.05rem; }
-
-/* ---------- Header ---------- */
-.site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: saturate(160%) blur(10px);
-  border-bottom: 1px solid var(--c-line);
-}
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-
-.site-nav { display: flex; align-items: center; gap: 1.6rem; }
-.site-nav a { color: var(--c-ink); text-decoration: none; font-size: .95rem; font-weight: 500; }
-.site-nav a:not(.btn):hover { color: var(--c-pink); }
-
-.nav-toggle {
-  display: none;
-  background: none; border: 0; padding: .5rem; cursor: pointer;
-  flex-direction: column; gap: 5px;
-}
-.nav-toggle span { width: 24px; height: 2px; background: var(--c-ink); border-radius: 2px; display: block; }
-
 /* ---------- Hero ---------- */
 main { padding-top: 72px; }
 .hero { padding: clamp(3.5rem, 7vw, 6rem) 0 clamp(4rem, 7vw, 5.5rem); position: relative; overflow: hidden; }
@@ -328,14 +298,6 @@ main { padding-top: 72px; }
 }
 .contact-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--grad); }
 .contact-card .btn { margin: 0; }
-
-/* ---------- Footer ---------- */
-.site-footer { background: #fff; border-top: 1px solid var(--c-line); padding: 2.5rem 0; }
-.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
-.footer-links { margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
-.footer-links a { color: var(--c-text); text-decoration: none; font-size: .95rem; }
-.footer-links a:hover { color: var(--c-pink); }
-.copy { margin: 0; font-size: .85rem; color: var(--c-muted); width: 100%; text-align: center; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
