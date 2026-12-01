@@ -312,6 +312,7 @@ main { padding-top: 72px; }
 .lead-form { display: grid; gap: .9rem; }
 .lead-form input[type="text"],
 .lead-form input[type="email"],
+.lead-form input[type="tel"],
 .lead-form textarea {
   width: 100%;
   padding: .85rem 1rem;
