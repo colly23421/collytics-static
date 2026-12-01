@@ -341,6 +341,7 @@
         <form class="contact-form" novalidate>
           <input class="form-input" name="name" placeholder="Imię" required type="text" autocomplete="name">
           <input class="form-input" name="email" placeholder="Email" required type="email" autocomplete="email">
+          <input class="form-input" name="phone" placeholder="Telefon" required type="tel" autocomplete="tel">
           <textarea class="form-input" name="message" placeholder="Powiedz nam o swoim projekcie" rows="4"></textarea>
           <label class="form-consent">
             <input id="consent-new" name="consent" required type="checkbox">
@@ -432,6 +433,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const data = {
         name: form.querySelector('input[name="name"]').value.trim(),
         email: form.querySelector('input[name="email"]').value.trim(),
+        phone: form.querySelector('input[name="phone"]').value.trim(),
         message: form.querySelector('textarea[name="message"]').value.trim(),
         consent: form.querySelector('input[name="consent"]').checked,
         access_key: '7eb642f4-bed3-4900-9563-7901d60120c8',
@@ -439,7 +441,7 @@ document.addEventListener('DOMContentLoaded', function () {
         subject: 'Nowa wiadomość ze strony głównej od: ' + form.querySelector('input[name="name"]').value.trim()
       };
 
-      if (!data.name || !data.email || !data.message) { showMessage(form, 'Wypełnij wszystkie pola formularza.', 'error'); return; }
+      if (!data.name || !data.email || !data.phone || !data.message) { showMessage(form, 'Wypełnij wszystkie pola formularza.', 'error'); return; }
       if (!data.consent) { showMessage(form, 'Zaznacz zgodę na przetwarzanie danych.', 'error'); return; }
 
       btn.textContent = 'Wysyłanie…'; btn.disabled = true;

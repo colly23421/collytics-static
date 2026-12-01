@@ -305,6 +305,7 @@
       <div class="form-group" style="display: flex; flex-direction: column; gap: 20px;">
        <input class="form-input" name="name" placeholder="Imię" required type="text" style="padding: 14px 18px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
        <input class="form-input" name="email" placeholder="Email" required type="email" style="padding: 14px 18px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
+       <input class="form-input" name="phone" placeholder="Telefon" required type="tel" style="padding: 14px 18px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px;">
        <textarea class="form-input" name="message" placeholder="Powiedz nam o swoim projekcie" rows="5" style="padding: 14px 18px; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; resize: vertical;"></textarea>
        <div class="form-checkbox" style="display: flex; align-items: center; gap: 10px; margin-top: 5px;">
         <input id="consent" name="consent" required type="checkbox" style="width: 18px; height: 18px;">
@@ -381,6 +382,7 @@
               const formData = {
                   name: form.querySelector('input[name="name"]').value,
                   email: form.querySelector('input[name="email"]').value,
+                  phone: form.querySelector('input[name="phone"]').value,
                   message: form.querySelector('textarea[name="message"]').value,
                   consent: form.querySelector('input[name="consent"]').checked,
                   access_key: '7eb642f4-bed3-4900-9563-7901d60120c8',
@@ -388,7 +390,7 @@
                   subject: `Nowa wiadomość od ${form.querySelector('input[name="name"]').value}`
               };
 
-              if (!formData.name || !formData.email || !formData.message) {
+              if (!formData.name || !formData.email || !formData.phone || !formData.message) {
                   showFormMessage(form, 'Wypełnij wszystkie pola formularza', 'error');
                   return;
               }

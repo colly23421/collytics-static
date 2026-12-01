@@ -63,10 +63,11 @@
 
       var name = leadForm.querySelector('input[name="name"]').value.trim();
       var email = leadForm.querySelector('input[name="email"]').value.trim();
+      var phone = leadForm.querySelector('input[name="phone"]').value.trim();
       var message = leadForm.querySelector('textarea[name="message"]').value.trim();
       var consent = leadForm.querySelector('input[name="consent"]').checked;
 
-      if (!name || !email || !message) {
+      if (!name || !email || !phone || !message) {
         setStatus('Wypełnij wszystkie pola formularza.', 'is-error');
         return;
       }
@@ -87,6 +88,7 @@
           subject: 'Zapytanie z landingu: opinie w Google (' + name + ')',
           name: name,
           email: email,
+          phone: phone,
           message: message,
           consent: 'tak'
         })
