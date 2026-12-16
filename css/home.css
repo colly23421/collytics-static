@@ -58,7 +58,7 @@
 a.service-row:hover { background: var(--bg-soft); }
 a.service-row:hover h3 { color: var(--accent-2); }
 .service-num {
-  font-family: 'Sora', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--accent);
@@ -188,7 +188,7 @@ a.service-row:hover h3 { color: var(--accent-2); }
   border: 1px solid var(--border);
   border-radius: 12px;
   color: var(--text);
-  font: 400 0.95rem 'Inter', sans-serif;
+  font: 400 0.95rem 'Geist', sans-serif;
   padding: 14px 16px;
   transition: border-color 0.2s ease;
 }
