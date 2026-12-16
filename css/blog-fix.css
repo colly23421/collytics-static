@@ -8,7 +8,7 @@
 }
 
 body {
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
     background: var(--dark-bg) !important;
     color: var(--text-primary) !important;
     line-height: 1.6 !important;
