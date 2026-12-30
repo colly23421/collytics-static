@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pl">
+ <head>
+  <!-- Consent Mode v2 + GTM (collytics fix) -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied', ad_storage: 'denied',
+    ad_user_data: 'denied', ad_personalization: 'denied',
+    wait_for_update: 500
+  });
+  try {
+    var s = JSON.parse(localStorage.getItem('cookie_consent'));
+    var c = s && s.data && (!s.expiryDate || new Date(s.expiryDate) > new Date()) ? s.data : null;
+    if (c) gtag('consent', 'update', {
+      analytics_storage: c.analytics ? 'granted' : 'denied',
+      ad_storage: c.marketing ? 'granted' : 'denied',
+      ad_user_data: c.marketing ? 'granted' : 'denied',
+      ad_personalization: c.personalization ? 'granted' : 'denied'
+    });
+  } catch(e) {}
+  </script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-TZCR8FPZ');</script>
+  <script src="/js/cookie-banner.js?v=4" defer></script>
+  <!-- /Consent Mode v2 + GTM -->
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>GA4 kłamie... Wiedziałeś o tym? | Collytics</title>
+  <link href="../assets/images/wordpress-transparent.png" rel="shortcut icon" type="image/png">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="../css/global.css?v=20261216b" rel="stylesheet">
+  <link href="../css/blog.css?v=20261216b" rel="stylesheet">
+  <!-- Cookie Banner Styles -->
+  <link href="../css/cookie-banner.css?v=20261216b" rel="stylesheet">
+  <style>
+   .article-content .featured-image img{display:block;width:100%;height:auto;margin:0}
+   .article-content .table-wrap{overflow-x:auto;margin:1.4em 0 1.8em;border:1px solid var(--border);border-radius:12px}
+   .article-content table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.45}
+   .article-content th,.article-content td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border-soft)}
+   .article-content th{background:var(--bg-soft);color:var(--text);font-weight:600}
+   .article-content td{color:var(--text-dim)}
+   .article-content tbody tr:last-child td{border-bottom:0}
+   .article-content .num th:not(:first-child),.article-content .num td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+   .article-content .num td:not(:first-child){white-space:nowrap;color:var(--text)}
+   @media (max-width:600px){.article-content table{font-size:.86rem}.article-content th,.article-content td{padding:10px}}
+  </style>
+  <link rel="canonical" href="https://www.collytics.pl/blog/ga4-klamie-logi-serwera-a-google-analytics">
+  <meta name="description" content="GA4 pokazało 797 odsłon, a serwer zapisał 5979. Sprawdzamy, skąd ta różnica, ile w ruchu na stronie jest botów i AI oraz któremu źródłu danych ufać.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://www.collytics.pl/blog/ga4-klamie-logi-serwera-a-google-analytics">
+  <meta property="og:title" content="GA4 kłamie... Wiedziałeś o tym?">
+  <meta property="og:description" content="GA4 pokazało 797 odsłon, a serwer zapisał 5979. Sprawdzamy, skąd ta różnica, ile w ruchu na stronie jest botów i AI oraz któremu źródłu danych ufać.">
+  <meta property="og:image" content="https://www.collytics.pl/assets/images/blog/Ok%C5%82adka%20artyku%C5%82u%201200%C3%97630%401x.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GA4 kłamie... Wiedziałeś o tym?">
+  <meta name="twitter:description" content="GA4 pokazało 797 odsłon, a serwer zapisał 5979. Sprawdzamy, skąd ta różnica, ile w ruchu na stronie jest botów i AI oraz któremu źródłu danych ufać.">
+  <meta name="twitter:image" content="https://www.collytics.pl/assets/images/blog/Ok%C5%82adka%20artyku%C5%82u%201200%C3%97630%401x.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "GA4 kłamie... Wiedziałeś o tym?",
+    "url": "https://www.collytics.pl/blog/ga4-klamie-logi-serwera-a-google-analytics",
+    "image": "https://www.collytics.pl/assets/images/blog/Ok%C5%82adka%20artyku%C5%82u%201200%C3%97630%401x.png",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "description": "GA4 pokazało 797 odsłon, a serwer zapisał 5979. Sprawdzamy, skąd ta różnica, ile w ruchu na stronie jest botów i AI oraz któremu źródłu danych ufać.",
+    "keywords": "GA4, Google Analytics 4, logi serwera, boty AI, ruch botów, Google Search Console, ChatGPT-User, GPTBot",
+    "articleSection": "Analityka",
+    "inLanguage": "pl-PL",
+    "author": {"@type": "Organization", "name": "Collytics", "url": "https://www.collytics.pl"},
+    "publisher": {"@type": "Organization", "name": "Collytics", "logo": {"@type": "ImageObject", "url": "https://www.collytics.pl/assets/images/logo-header.png"}},
+    "isPartOf": {"@type": "WebSite", "name": "Collytics", "url": "https://www.collytics.pl"}
+  }
+  </script>
+ </head>
+ <body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TZCR8FPZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script src="/js/navbar-component.js"></script>
+
+  <div class="breadcrumbs">
+   <div class="breadcrumbs-container">
+    <a href="/">Strona główna</a>
+    <span class="breadcrumbs-separator">&rsaquo;</span>
+    <a href="/blog/">Blog</a>
+    <span class="breadcrumbs-separator">&rsaquo;</span>
+    <span class="breadcrumbs-current">GA4 kłamie... Wiedziałeś o tym?</span>
+   </div>
+  </div>
+  <header class="article-hero">
+   <div class="article-container">
+    <div class="article-meta">
+     <span class="category-badge">ANALITYKA</span>
+     <span>8 min czytania</span>
+     <span>&bull;</span>
+     <span>30 grudnia 2026</span>
+    </div>
+    <h1>GA4 kłamie... Wiedziałeś o tym?</h1>
+   </div>
+  </header>
+  <main class="article-content">
+   <div class="article-container">
+
+    <div class="featured-image">
+     <img src="/assets/images/blog/Ok%C5%82adka%20artyku%C5%82u%201200%C3%97630%401x.png" alt="GA4 kłamie... Wiedziałeś o tym? 797 odsłon widzi Google Analytics 4, 5979 odsłon zapisał serwer" width="1200" height="630" loading="eager" decoding="async">
+    </div>
+
+    <p class="lead">Google Analytics 4 (GA4), popularne narzędzie do statystyk strony, pokazało naszemu klientowi 797 odsłon w tydzień. Serwer, czyli komputer, na którym działa strona, zapisał ich 5979. Odsłona to jedno otwarcie jednej podstrony.</p>
+    <p><strong>Brakuje 5182 odsłon. W raporcie nie ma o nich ani słowa.</strong></p>
+    <p>Dobrze, „kłamie” to mocne słowo. GA4 nie podaje fałszywych liczb. Robi coś, co łatwiej przeoczyć: przemilcza. Nie powie Ci, że ChatGPT czytał Twoją ofertę. Nie powie, że Twoją stronę przeglądały programy zbierające kontakty. I nie ostrzeże, że czegoś w raporcie brakuje.</p>
+    <p>Na tej stronie człowiekiem jest mniej więcej co siódma odsłona. Resztę robią głównie boty, czyli programy, które same odwiedzają strony. Wysyłają je wyszukiwarki, firmy AI i narzędzia SEO, a część udaje zwykłych ludzi.</p>
+
+    <h2>Gdzie nie spojrzysz, ten sam schemat</h2>
+    <p>Może to jednorazowy przypadek? Sprawdziliśmy tę samą witrynę na pięć sposobów. GA4 za każdym razem widzi tylko ułamek.</p>
+    <div class="table-wrap">
+    <table class="num">
+    <thead>
+    <tr>
+    <th>Co sprawdziliśmy</th>
+    <th>Serwer</th>
+    <th>GA4</th>
+    <th>Różnica</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Cały tydzień</td>
+    <td>5979</td>
+    <td>797</td>
+    <td>7,5 raza</td>
+    </tr>
+    <tr>
+    <td>Boże Narodzenie, 25 grudnia</td>
+    <td>625</td>
+    <td>47</td>
+    <td>13 razy</td>
+    </tr>
+    <tr>
+    <td>Strona główna</td>
+    <td>1662</td>
+    <td>256</td>
+    <td>6,5 raza</td>
+    </tr>
+    <tr>
+    <td>Podstrona z wiedzą dla klientów</td>
+    <td>257</td>
+    <td>20</td>
+    <td>13 razy</td>
+    </tr>
+    <tr>
+    <td>Cennik</td>
+    <td>107</td>
+    <td>23</td>
+    <td>4,7 raza</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p><strong>Boże Narodzenie</strong> mówi najwięcej. Ludzie siedzieli przy stole, więc GA4 niemal ucichło. Boty świąt nie mają.</p>
+    <p><strong>Noc</strong> wygląda podobnie. Między północą a piątą rano serwer zapisał w ciągu tygodnia 812 odsłon. Na ludzi wyglądało 56. Klienci śpią, a na stronie tłok.</p>
+    <p><strong>Podstrona z wiedzą dla klientów</strong> wygląda w logach na hit. Tyle że mniej więcej połowę odsłon zrobiła prawdopodobnie przeglądarka Chrome, która pobrała stronę na zapas. Nikt jej wtedy nie czytał.</p>
+    <p><strong>Cennik</strong> otwierano 107 razy. Brzmi jak kolejka chętnych? GA4 pokazało 23. Większość tej kolejki to programy, a one niczego nie kupią.</p>
+
+    <h2>Trzy narzędzia, trzy różne pytania</h2>
+    <p><strong>Logi serwera</strong> to dziennik wszystkiego, o co ktoś poprosił serwer. Człowiek, robot Google, ChatGPT, program szukający luk w zabezpieczeniach: każdy zostawia wpis.</p>
+    <p><strong>GA4</strong> działa w przeglądarce osoby, która wchodzi na stronę. Musi uruchomić się skrypt, czyli mały program ukryty na stronie, a użytkownik zwykle musi zgodzić się na cookies analityczne. Przy dużym ruchu GA4 potrafi oszacować część wizyt osób, które się nie zgodziły (służy do tego funkcja Consent Mode). Do tego GA4 <a target="_blank" rel="noopener" href="https://support.google.com/analytics/thread/305771092/are-bots-reported?hl=en">samo odrzuca znane boty</a> i nie mówi, ile ich było.</p>
+    <p><strong>Google Search Console</strong> widzi tylko wyszukiwarkę Google: wyświetlenia i kliknięcia, zanim ktokolwiek trafi na stronę.</p>
+    <p><strong>W skrócie:</strong> logi pokazują wszystkie wejścia, które dotarły do serwera, ludzi i maszyn razem. GA4 pokazuje głównie ludzi, i to przede wszystkim tych, którzy zgodzili się na cookies.</p>
+    <p><strong>A czy GA4 też nie liczy botów?</strong> Czasem tak. Znane boty odrzuca samo, ale te, które udają ludzi, mogą się prześlizgnąć. U naszego klienta prawie ich nie widać: 269 z 271 użytkowników było z Polski, a średni czas na stronie przekroczył minutę. Pomógł najpewniej baner cookies, bo bot rzadko klika „Akceptuję”.</p>
+    <p>Jedna pułapka na start. Jedno otwarcie strony to w logach często kilkadziesiąt wpisów, bo osobno zapisuje się każdy plik: zdjęcia, skrypty i style, czyli pliki z wyglądem strony. W badanym tygodniu serwer dostał 75,8 tys. żądań, czyli próśb o pojedyncze pliki. Porównywanie tej liczby z GA4 byłoby tanim chwytem, dlatego zostawiliśmy same odsłony stron.</p>
+
+    <h2>Kto naprawdę wchodzi na stronę</h2>
+    <p>Już po pierwszym sprawdzeniu trzy na cztery odsłony nie wyglądały na wizyty ludzi.</p>
+    <div class="table-wrap">
+    <table class="num">
+    <thead>
+    <tr>
+    <th>Kto</th>
+    <th>Odsłony</th>
+    <th>Udział</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Wygląda na człowieka</td>
+    <td>1475</td>
+    <td>24,7%</td>
+    </tr>
+    <tr>
+    <td>Automaty udające przeglądarkę</td>
+    <td>1280</td>
+    <td>21,4%</td>
+    </tr>
+    <tr>
+    <td>Boty, które podają swoją nazwę (narzędzia SEO, katalogi firm, programy zbierające kontakty)</td>
+    <td>1027</td>
+    <td>17,2%</td>
+    </tr>
+    <tr>
+    <td>Boty AI</td>
+    <td>858</td>
+    <td>14,4%</td>
+    </tr>
+    <tr>
+    <td>Wyszukiwarki</td>
+    <td>684</td>
+    <td>11,4%</td>
+    </tr>
+    <tr>
+    <td>Chrome prawdopodobnie pobrał stronę na zapas</td>
+    <td>544</td>
+    <td>9,1%</td>
+    </tr>
+    <tr>
+    <td>Nasze własne wizyty</td>
+    <td>111</td>
+    <td>1,9%</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Najciekawsze jest pobieranie na zapas. Chrome potrafi pobrać stronę z wyników Google, zanim ktoś ją kliknie. Serwer notuje odsłonę, choć zwykle nikt nie wchodzi. Skąd to wiemy? Te odsłony wyglądały podobnie: przeglądarka Chrome, wejście z Google, kilka powtarzających się sieci i ani jednego pobranego zdjęcia czy pliku z wyglądem strony.</p>
+    <p>Za „wygląda na człowieka” uznaliśmy odsłony z przeglądarki, która pobrała też style lub skrypty i nie skakała po stronach w tempie maszyny. Rozsądna definicja. I, jak się okazało, zbyt hojna.</p>
+
+    <h2>Kogo GA4 naprawdę nie widzi? Głównie maszyn</h2>
+    <p>Nasz filtr mówił: 1475 ludzkich odsłon. GA4: 797. Ktoś się mylił, więc sprawdziliśmy ruch, który widzą wszystkie trzy źródła, czyli wejścia z Google.</p>
+    <div class="table-wrap">
+    <table class="num">
+    <thead>
+    <tr>
+    <th>Źródło</th>
+    <th>Wejścia z Google</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Search Console (kliknięcia)</td>
+    <td>417</td>
+    </tr>
+    <tr>
+    <td>Logi serwera (odsłony z Google)</td>
+    <td>367</td>
+    </tr>
+    <tr>
+    <td>GA4 (sesje, czyli wizyty)</td>
+    <td>344</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Te liczby są blisko siebie. GA4 zarejestrowało ok. 82% liczby kliknięć z Google. Reszta to najpewniej osoby, które odmówiły cookies albo mają adblocka (program blokujący reklamy i śledzenie), oraz różnice w sposobie liczenia. Logi też mają mniej niż Search Console. Część wejść nie przekazuje informacji o źródle, a po kliknięciu strony załadowanej na zapas serwer może nie zapisać nowej odsłony.</p>
+    <p>Gdyby GA4 masowo gubiło ludzi, gubiłoby też tych z Google. Tymczasem nadwyżka w logach pochodzi głównie spoza wyszukiwarki. Najprostsze wyjaśnienie: to boty na tyle dobre, że oszukały nasz filtr.</p>
+    <p>Po korekcie szacujemy, że ludzie odpowiadają za 14–16% wszystkich odsłon. Wyobraź sobie sklep, w którym drzwi otwierają się 100 razy, ale człowiek wchodzi tylko około 15 razy. Tak wygląda ta strona.</p>
+
+    <h2>AI czyta stronę 858 razy. Odsyła cztery osoby</h2>
+    <p>Boty AI to programy, którymi firmy takie jak OpenAI (twórca ChatGPT) czy Meta czytają strony internetowe. Strony naszego klienta otworzyły 858 razy w tydzień. W raportach GA4 ich nie zobaczysz.</p>
+    <ul>
+    <li><strong>Meta</strong> była najaktywniejsza: 591 odsłon, ponad dwie trzecie całego ruchu AI.</li>
+    <li><strong>ChatGPT-User</strong> pobrał strony 173 razy. Ten bot działa, gdy ktoś pyta o coś ChatGPT, a model zagląda na stronę po odpowiedź.</li>
+    <li><strong>OAI-SearchBot, GPTBot i boty Anthropic</strong> odpowiadały razem za 83 odsłony. Pozostałe 11 to boty Google Cloud i Apple.</li>
+    </ul>
+    <p>ChatGPT zajrzał 173 razy. Gości przysłał czterech (według GA4 trzech).</p>
+    <p><strong>Nie myl bota z człowiekiem.</strong> Gdy ChatGPT czyta Twoją stronę, żeby przygotować odpowiedź, widać to w logach. Gdy ktoś przeczyta tę odpowiedź i kliknie link, widać to w GA4. Pierwszy to czytelnik, drugi to potencjalny klient.</p>
+    <p>Jeśli oceniasz widoczność w AI po sesjach w GA4, widzisz więc tylko końcówkę procesu. Rozmowa o Twojej firmie mogła odbyć się wcześniej, w oknie czatu, bez jednego kliknięcia.</p>
+    <p>Dlatego liczy się, co AI znajduje, gdy już zajrzy. <a target="_blank" rel="noopener" href="https://vercel.com/blog/the-rise-of-the-ai-crawler?ref=t01.li">Według badania Vercel</a> główne roboty AI, w tym OpenAI i Anthropic, nie uruchamiają skryptów (JavaScriptu). Jeśli oferta, cennik czy kontakt pojawiają się na stronie dopiero dzięki skryptowi, AI może ich nie zobaczyć.</p>
+
+    <h2>Któremu źródłu ufać</h2>
+    <p>Temu, które odpowiada na Twoje pytanie.</p>
+    <div class="table-wrap">
+    <table>
+    <thead>
+    <tr>
+    <th>Pytanie</th>
+    <th>Gdzie szukać odpowiedzi</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Które kampanie przynoszą klientów?</td>
+    <td>GA4</td>
+    </tr>
+    <tr>
+    <td>Na jakie frazy widać nas w Google?</td>
+    <td>Search Console</td>
+    </tr>
+    <tr>
+    <td>Czy ChatGPT i inne modele czytają naszą stronę?</td>
+    <td>Logi serwera</td>
+    </tr>
+    <tr>
+    <td>Czy robot Google dociera do ważnych podstron?</td>
+    <td>Logi i Search Console</td>
+    </tr>
+    <tr>
+    <td>Co obciąża serwer?</td>
+    <td>Logi serwera</td>
+    </tr>
+    <tr>
+    <td>Ilu osób nie widać w statystykach przez brak zgody na cookies i adblocki?</td>
+    <td>GA4 zestawione z Search Console</td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+    <p>Uważaj na statystyki z panelu hostingu. Zwykle powstają z logów, więc mogą wliczać boty. Jeśli ktoś chwali się nimi w raporcie, zapytaj, ilu z tych odwiedzających było ludźmi.</p>
+
+    <h2>Co Twoja firma z tego ma</h2>
+    <p>Lepsze decyzje o pieniądzach i listę rzeczy do naprawy, których GA4 nie pokaże.</p>
+    <ul>
+    <li><strong>Nie oceniasz strony po wizytach botów.</strong> Przykład: masz 10 zapytań w tygodniu. Według serwera to jedno zapytanie na około 600 odsłon, według GA4 jedno na około 80. Strona i liczba zapytań są te same, ale wniosek zupełnie inny. Boty niczego u Ciebie nie kupią, więc sprzedaż oceniaj po GA4, a nie po statystykach z hostingu. Inaczej możesz zapłacić za nową stronę, choć stara działa dobrze.</li>
+    <li><strong>Wiesz, co czyta o Tobie AI.</strong> Widzisz, czy ChatGPT zagląda do oferty i cennika, czy kończy na stronie głównej. Od tego możesz zacząć poprawki, żeby polecał Ciebie, a nie konkurencję.</li>
+    <li><strong>Przestajesz tracić gości na błędach.</strong> U naszego klienta stare adresy podstron prowadziły do strony błędu. Wystarczy przekierować je we właściwe miejsce.</li>
+    <li><strong>Przyspieszasz stronę tam, gdzie to najbardziej potrzebne.</strong> Dwa za ciężkie zdjęcia wysłały u klienta ok. 950 MB danych w tydzień. Ich zmniejszenie to drobna poprawka, a strona ładuje się szybciej, zwłaszcza na telefonie.</li>
+    </ul>
+
+    <h2>Sprawdź to u siebie</h2>
+    <ol>
+    <li>Pobierz z hostingu logi serwera (tzw. access logi). Nie wiesz, gdzie są? Zapytaj pomoc techniczną hostingu. Zrób to od razu: u naszego klienta serwer trzymał je tylko około tygodnia.</li>
+    <li>Odfiltruj style, skrypty i zdjęcia. Zostaw same odsłony stron.</li>
+    <li>Poszukaj nazw GPTBot, ChatGPT-User, OAI-SearchBot, ClaudeBot i meta-webindexer.</li>
+    <li>Zestaw wejścia z Google w logach, GA4 i Search Console za te same dni.</li>
+    <li>Jeśli GA4 mocno odstaje od Search Console, poproś specjalistę o sprawdzenie, czy GA4 i zgody na cookies są dobrze ustawione.</li>
+    </ol>
+    <p>Logi zawierają adresy IP, czyli dane osobowe. Nie wysyłaj ich nikomu bez umowy powierzenia przetwarzania danych.</p>
+
+    <h2>Logi przydają się też w SEO</h2>
+    <p>Te same pliki pokazują, jak Twoją stronę ogląda robot Google. W badanym tygodniu otworzył strony naszego klienta 283 razy.</p>
+    <p>Z logów wyczytasz, które podstrony odwiedza często, które pomija i gdzie trafia na błędy. Jeśli nie zagląda na stronę z Twoją najważniejszą usługą, warto wiedzieć o tym przed konkurencją.</p>
+    <p>Jak to sprawdzić krok po kroku, pokażemy w następnym artykule.</p>
+
+    <h2>Jak liczyliśmy</h2>
+    <p>Dane obejmują 23–29 grudnia 2026, czyli tydzień świąteczny z mniejszym ruchem. To jedna strona, więc nie przenoś tych proporcji wprost na swoją. Boty rozpoznaliśmy po nazwach, które same podają. Podział na ludzi i ukryte automaty jest szacunkiem. GA4 i Search Console inaczej definiują wizytę i dzień, a najnowsze dane mogą się jeszcze nieznacznie zmienić.</p>
+   </div>
+  </main>
+<script src="/js/footer-component.js?v=20261216c"></script>
+ </body>
+</html>
